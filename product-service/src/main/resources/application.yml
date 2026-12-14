@@ -1,0 +1,16 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: product-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/product_db
+    username: flashsale
+    password: flashsale
+  jpa:
+    hibernate:
+      ddl-auto: validate   # only Flyway changes the schema
+    open-in-view: false
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

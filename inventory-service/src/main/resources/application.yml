@@ -1,0 +1,21 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: inventory-service
+  data:
+    redis:
+      host: localhost
+      port: 6380
+      timeout: 2s
+  datasource:
+    url: jdbc:postgresql://localhost:5433/inventory_db
+    username: flashsale
+    password: flashsale
+  jpa:
+    hibernate:
+      ddl-auto: validate   # only Flyway changes the schema
+    open-in-view: false
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

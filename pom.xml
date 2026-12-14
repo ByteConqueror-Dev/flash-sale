@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.1.2</version>
+  </parent>
+  <groupId>com.flashsale</groupId>
+  <artifactId>flash-sale</artifactId>
+  <version>0.1.0</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>product-service</module>
+    <module>inventory-service</module>
+    <module>order-service</module>
+  </modules>
+  <properties>
+    <java.version>25</java.version>
+    <springdoc.version>3.2.0</springdoc.version>
+  </properties>
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <!-- Tests do not run through main(), so set UTC here; PostgreSQL rejects some OS zone names -->
+          <configuration>
+            <argLine>-Duser.timezone=UTC</argLine>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
